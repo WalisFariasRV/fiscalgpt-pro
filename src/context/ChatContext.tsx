@@ -76,7 +76,8 @@ export const ChatProvider = ({ children }: { children: ReactNode }) => {
     });
   }, [activeSessionId]);
 
-  const generateTitle = (text: string, file?: File, existingSessions: ChatSession[], currentId: string) => {
+  // CORREÇÃO: Parâmetro 'file' movido para o final da declaração
+  const generateTitle = (text: string, existingSessions: ChatSession[], currentId: string, file?: File) => {
     let baseTitle = text.trim() ? text.trim() : (file ? `Arquivo: ${file.name}` : 'Conversa');
     if (baseTitle.length > 40) {
       baseTitle = baseTitle.substring(0, 40) + '...';
@@ -147,7 +148,8 @@ export const ChatProvider = ({ children }: { children: ReactNode }) => {
     };
 
     setSessions(prev => {
-      const newTitle = isFirstMessage ? generateTitle(text, file, prev, currentSessionId as string) : null;
+      // CORREÇÃO: Ordem de argumentos atualizada
+      const newTitle = isFirstMessage ? generateTitle(text, prev, currentSessionId as string, file) : null;
       return prev.map(s => {
         if (s.id === currentSessionId) {
           return { 
